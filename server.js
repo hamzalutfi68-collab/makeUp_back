@@ -51,15 +51,10 @@ app.use(helmet());
 app.use(
   cors([
     {
-      origin: process.env.CLIENT_URL || "https://sadiq-front-osh1.vercel.app/",
-      credentials: true,
-    },
-    {
       origin: "http://localhost:3001",
     },
   ])
 );
-console.log("Client URL", process.env.CLIENT_URL);
 
 // Compression
 app.use(compression());

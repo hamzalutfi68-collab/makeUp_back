@@ -17,6 +17,8 @@ exports.getCart = asyncHandler(async (req, res, next) => {
     cart = await Cart.create({ user: req.user._id });
   }
 
+  await cart.cleanCartItems();
+
   const updatedItems = await Promise.all(
     cart.items.map(async (item) => {
       if (item.product && item.product.images) {

@@ -125,6 +125,11 @@ CartSchema.methods.removeItem = function (productId) {
   return this.save();
 };
 
+CartSchema.methods.cleanCartItems = function () {
+  this.items = this.items.filter((item) => item.product);
+  return this.save();
+};
+
 // Method to update item quantity
 CartSchema.methods.updateItemQuantity = function (productId, quantity) {
   const item = this.items.find(
