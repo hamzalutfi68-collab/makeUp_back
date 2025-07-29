@@ -36,6 +36,7 @@ exports.getCart = asyncHandler(async (req, res, next) => {
       return item;
     })
   );
+  console.log("hiGhyath", updatedItems[0].product.images);
 
   // ✅ تحديث cart.items بالنسخة الجديدة
   cart.items = updatedItems;

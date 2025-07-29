@@ -10,7 +10,7 @@ const { exportToCSV, exportToExcel } = require("../utils/export.utils");
 // @access  Private/Admin
 exports.getAllUsers = asyncHandler(async (req, res, next) => {
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 50;
+  const limit = parseInt(req.query.limit, 10) || 20;
   const skip = (page - 1) * limit;
 
   let query = {};
@@ -178,7 +178,7 @@ exports.activateUser = asyncHandler(async (req, res, next) => {
 // @access  Private/Admin
 exports.getAllOrders = asyncHandler(async (req, res, next) => {
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 50;
+  const limit = parseInt(req.query.limit, 10) || 20;
   const skip = (page - 1) * limit;
 
   let query = {};

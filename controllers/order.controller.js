@@ -17,7 +17,7 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
   const cart = await Cart.findOne({ user: req.user._id }).populate(
     "items.product"
   );
-
+  console.log("cart", cart);
   if (!cart || cart.items.length === 0) {
     return next(new ErrorResponse("Cart is empty", 400));
   }
@@ -62,7 +62,7 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
       return orderItem;
     })
   );
-
+  console.log("orderItems", orderItems);
   // Create order
   const order = await Order.create({
     user: req.user._id,
@@ -84,6 +84,7 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
       couponCode: cart.couponCode,
     },
   });
+  console.log("order",order)
 
   // Update product inventory and purchase count
   for (const item of cart.items) {

@@ -12,7 +12,7 @@ const category = require("../models/category");
 // @access  Public
 exports.getProducts = asyncHandler(async (req, res, next) => {
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 50;
+  const limit = parseInt(req.query.limit, 10) || 20;
   const skip = (page - 1) * limit;
 
   // Build query
@@ -151,7 +151,7 @@ exports.getProducts = asyncHandler(async (req, res, next) => {
     })
   );
   const categories = await category.find().select("slug name");
-
+  console.log("pagination", pagination);
   ApiResponse.paginated(
     res,
     {
@@ -422,7 +422,7 @@ exports.getProductsByCategory = asyncHandler(async (req, res, next) => {
   }
 
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 50;
+  const limit = parseInt(req.query.limit, 10) || 20;
   const skip = (page - 1) * limit;
 
   // Get all subcategories
@@ -553,7 +553,7 @@ exports.getNewArrivals = asyncHandler(async (req, res, next) => {
 // @access  Public
 exports.getProductsOnSale = asyncHandler(async (req, res, next) => {
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 50;
+  const limit = parseInt(req.query.limit, 10) || 20;
   const skip = (page - 1) * limit;
 
   const products = await Product.find({
