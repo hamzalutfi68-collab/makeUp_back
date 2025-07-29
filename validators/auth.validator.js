@@ -32,8 +32,8 @@ exports.validateRegister = [
     .withMessage("Password is required")
     .isLength({ min: 6 })
     .withMessage("Password must be at least 6 characters"),
-    // .matches(/^(?=.*[A-Za-z])(?=.*\\d)/)
-    // .withMessage("Password must contain at least one letter and one number"),
+  // .matches(/^(?=.*[A-Za-z])(?=.*\\d)/)
+  // .withMessage("Password must contain at least one letter and one number"),
   body("phoneNumber")
     .optional()
     .isMobilePhone()
@@ -94,7 +94,7 @@ const { ApiResponse, getPaginationData } = require("../utils/api_response");
 // @access  Public
 exports.getProducts = asyncHandler(async (req, res, next) => {
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 20;
+  const limit = parseInt(req.query.limit, 10) || 50;
   const skip = (page - 1) * limit;
 
   // Build query

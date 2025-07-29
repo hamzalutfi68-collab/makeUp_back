@@ -10,7 +10,7 @@ const { exportToCSV, exportToExcel } = require("../utils/export.utils");
 // @access  Private/Admin
 exports.getAllUsers = asyncHandler(async (req, res, next) => {
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 20;
+  const limit = parseInt(req.query.limit, 10) || 50;
   const skip = (page - 1) * limit;
 
   let query = {};
@@ -113,9 +113,14 @@ exports.deleteUser = asyncHandler(async (req, res, next) => {
   }
 
   // Check if user has active orders
-  const activeOrders = await Order.findOne({ user: user._id, status: { $in: ["pending", "processing"] } });
+  const activeOrders = await Order.findOne({
+    user: user._id,
+    status: { $in: ["pending", "processing"] },
+  });
   if (activeOrders) {
-    return next(new ErrorResponse("Cannot delete user with active orders", 400));
+    return next(
+      new ErrorResponse("Cannot delete user with active orders", 400)
+    );
   }
 
   await User.findByIdAndDelete(req.params.id);
@@ -173,7 +178,7 @@ exports.activateUser = asyncHandler(async (req, res, next) => {
 // @access  Private/Admin
 exports.getAllOrders = asyncHandler(async (req, res, next) => {
   const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 20;
+  const limit = parseInt(req.query.limit, 10) || 50;
   const skip = (page - 1) * limit;
 
   let query = {};
@@ -343,10 +348,10 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
       lastMonth: revenueLastMonth[0]?.total || 0,
       growth: revenueLastMonth[0]?.total
         ? (
-          ((revenueThisMonth[0]?.total - revenueLastMonth[0]?.total) /
-            revenueLastMonth[0]?.total) *
-          100
-        ).toFixed(2)
+            ((revenueThisMonth[0]?.total - revenueLastMonth[0]?.total) /
+              revenueLastMonth[0]?.total) *
+            100
+          ).toFixed(2)
         : 100,
     },
     topProducts,
