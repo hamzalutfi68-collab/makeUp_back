@@ -21,6 +21,7 @@ const orderRoutes = require("./routes/order.routes");
 const adminRoutes = require("./routes/admin.routes");
 const offerRoutes = require("./routes/offer.routes");
 const analyticsRoutes = require("./routes/analytics.routes");
+const newsletterRoutes = require("./routes/newsletter.route");
 
 // Import middleware
 const errorHandler = require("./middleware/error.middleware");
@@ -85,6 +86,7 @@ app.use("/api/v1/orders", orderRoutes);
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/offers", offerRoutes);
 app.use("/api/v1/analytics", analyticsRoutes);
+app.use("/api/v1/newsletter", newsletterRoutes);
 
 // Error handler middleware
 app.use(errorHandler);
@@ -100,9 +102,7 @@ app.use((req, res) => {
 const PORT = process.env.PORT || 5000;
 
 const server = app.listen(PORT, () => {
-  console.log(
-    `Server running in ${process.env.NODE_ENV} mode on port ${PORT}`
-  );
+  console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
 });
 
 // Handle unhandled promise rejections
